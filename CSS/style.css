@@ -11,16 +11,15 @@ body{
 }
 
 /* bagian navabar */
-nav {
-  position: fixed;
-  position: fixed;
+#nav-container {
+  position: sticky;
   top: 0;
   width: 100%;
   z-index: 1000;
+  height: 100px;
   background: rgba(3, 1, 23, 0.4);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  position: fixed;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -31,39 +30,84 @@ nav.scrolled {
   box-shadow: 0 4px 12px rgba(23, 24, 28, 0.4);
 }
 
+* WRAPPER */
+.nav-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+}
+
+/* BAR ATAS */
+.nav-top {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+}
+
+/* JUDUL */
+.nav-title {
+  color: rgb(251, 255, 5);
+  font-size: 22px;
+  font-weight: bold;
+  font-size: 25px;
+  text-align: center;
+  margin-top: 10px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+ i{
+  margin-top: 10px;
+  margin-right: 5px;
+  color: #dcdde1;
+ }
+/* HAMBURGER */
+.hamburger {
+  position: absolute;
+  right: 20px;
+  font-size: 26px;
+  color: rgb(255, 251, 0);
+  cursor: pointer;
+  margin-top: 12px;
+  display: none;
+}
+
+#humberger {
+  display: none;
+}
+
+
+.nav-menu ul {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin-top: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: rgb(234, 251, 3);
+  font-weight: 500;
+  font-family: monospace;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+/* DESKTOP */
+.nav-menu {
+  display: block;
+}
+
 #content-container {
-  flex: 1;              /* INI YANG BIKIN FOOTER WARAS */
-  margin-top: 120px;    /* offset navbar */
+  flex: 1;               
   padding: 40px 50px;
 }
 
 
 section {
   min-height: 200vh;
-}
-
-.logo-wrapper {
-  display: flex;           /* Sejajar horizontal */
-  align-items: center;     /* Vertikal center */
-  justify-content: center; /* Tengah-kan seluruh container */
-  gap: 10px;               /* Jarak ikon & teks */
-}
-  
-.logo-wrapper h1 {
-  margin: 0;
-  color: rgb(208, 221, 25);
-  font-size: 28px;
-  font-weight: bold;
-  margin-top: 19px;
-  margin-bottom: 12px;
-   font-family:monospace;
-}
-
-.logo-wrapper .fas {
-   color: rgba(95, 174, 239, 0.4);
-  margin-top: 12px;
-  font-size: 25px;
-  display: block; /* Penting! Biar bisa ikut center */
 }
 
 
@@ -74,6 +118,7 @@ section {
   justify-content: center; 
 
 }
+
 
 .link a {
   text-decoration: none;
@@ -87,8 +132,12 @@ section {
 }
 a{
   text-decoration: none;
-  color: black;
+  color: rgb(0, 0, 0);
 }
+section {
+  min-height: 200vh;
+}
+
 .link a:hover{
   background: rgb(255, 255, 0); 
   box-shadow: 0 0 15px rgb(255, 255, 100), 
@@ -101,12 +150,14 @@ a{
 }
 
 
+
 /* bagian materi utama */
-#materi{
+.dek{
   background-color: transparent #1e313d;
   color: #f5eded;
   padding: 20px;
-  
+  align-items: center;
+  justify-content: center;
   border: 2px solid rgb(56, 56, 94);
   border-radius: 10px;
  background: rgba(3, 1, 23, 0.4); /* hitam transparan */
@@ -120,7 +171,6 @@ a{
   width: 90%;     
   
 } 
-
 
 .materi-content li {
   margin: 5px 0;           
@@ -147,7 +197,7 @@ main {
     margin: 30px auto;
     padding: 0 50px; 
     width: 100%;
-    position: fixed;
+    position:sticky;
     box-sizing: border-box;
 }
 
@@ -165,52 +215,16 @@ main h2 {
     background-color: #3c5261; 
     color: white;
     margin-bottom: 10px;
+    margin-top: 0;
     border-radius: 5px; 
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); 
 }
 
-
-.detail {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    padding: 18px 25px;  
-    transition:  0.2s;
+#content-container, h2{
+ margin-top:0 ;
 }
 
 
-
-.detail p {
-    margin: 0;
-    font-weight: bold;
-    font-size: 1.1rem;
-    
-}
-
-/* Panah Materi*/
-.panah {
-    font-size: 1.2rem;
-    color: #e0e0e0; /* Warna panah putih/abu */
-    transition: transform 0.3s ease-in-out;
-    user-select: none;
-}
-.panah.rotate {
-    transform: rotate(-180deg);
-}
-
-/* Konten Detail (Yang Muncul) */
-.content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease-in-out, padding 0.4 ease-in-out; 
-    padding: 0 25px;
-}
-.content.active {
-    max-height: 2000px; 
-    padding: 15px 25px 25px 25px; 
-    border-top: 1px solid #555; 
-}
 
    main {
   flex: 1; 
@@ -233,11 +247,10 @@ main h2 {
   margin: 10px 0;
 }
 
-/* bagian kalkulator */
- .kalkulator {
+.kalkulator {
   width: 80%;            
   max-width: 50%;      
-    margin: 100px auto; 
+   margin-top:160px,;
  background: rgba(5, 2, 35, 0.4); /* hitam transparan */
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px); /* biar support Safari */
@@ -263,19 +276,28 @@ label{
       border-radius: 6px;
 
     }
-.img1{
-  height: 50vh;
-  width: 100%;
-  padding:0;
+/* Gambar detail relasi & fungsi */
+.img1 {
+    width: 100%;       /* maksimal selebar container */
+    max-width: 400px;  /* tidak terlalu besar di desktop */
+    height: auto;      /* tinggi menyesuaikan proporsi asli */
+    display: block;
+    margin: 0 auto;    /* tengah-kan gambar */
+    border-radius: 10px;
+    object-fit: contain; /* pastikan gambar tidak gepeng */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
 }
+
     .a1, .a2, button{
     color: rgb(248, 237, 237);
     font-weight: bold;
     font-size: 18px;
  
     font-family: monospace;
-    background: rgba(22, 12, 129, 0.4); 
+    background: rgba(14, 6, 107, 0.4); 
     padding: 10px 15px;
+    align-items: center;
+    justify-content: center;
     border-radius:8px;
     margin-top: 20px;
     display: inline-block;
@@ -284,22 +306,70 @@ label{
     box-shadow: none;
 }
 
- 
+.detail{
+  display: flex;
+  justify-content: center;
+}
+
+.flex-item{
+  background: rgba(2, 0, 14, 0.4); /* hitam transparan */
+  backdrop-filter: blur(8px);
+  height: 150vh;
+  padding: 32px 18px;
+  border-radius: 6px;
+  border-radius: 8px;
+  color: white;
+  border: rgb(4, 4, 47) 2px solid;
+  
+}
+ .flex-item i {
+  font-size: 24px;
+  position: relative;
+  margin-right: 0px;
+  display: inline-block;
+  color: #dad725;
+  margin-bottom:23px;
+  
+}
+.title-row{
+  display: flex;
+  align-items: center;
+  gap: 0px;
+}
+
+
+
+
+.title-row h1 {
+  margin: 0;
+  color: white;
+  display: inline-block;
+  border-bottom: 3px solid rgb(237, 225, 0);
+  padding-bottom: 5px;
+}
+
+
+.flex-item p {
+  font-size: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+
+  width: 100%;
+  margin: 0;
+  padding: 20px 16px;
+
+  line-height: 1.3;
+  text-align: justify;
+  box-sizing: border-box;
+}
+
+
     .btn2{
       width: 100%;
       background-color: #d2e625;
       color: black;
     }
 
-   button:hover{
-    background: rgb(242, 255, 0);
-    box-shadow: 
-        0 0 15px rgb(204, 206, 54),
-        0 0 30px rgb(234, 255, 150),
-        0 0 45px rgb(255, 253, 200);
-    transition: all .3s ease-in-out;
-}
-
+   
 
    .a1:hover, .a2:hover:hover{
     background: rgb(10, 7, 75);
@@ -320,6 +390,7 @@ label{
 
 .kalkulator-content h2{
   color: #d2e625;
+  margin-top: 12px;
  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
   margin-bottom: 40px;
 }
@@ -339,7 +410,7 @@ label{
   }
 
   .btn2 {
-    width: 100%;             /* tombol juga ikut full */
+    width: 100%;           
     font-size: 15px;
   }
 
@@ -348,10 +419,6 @@ label{
     height: 450px !important;
     max-height: 450px !important;
 }
-
-
-
-
 
 /* bagian vidio pmebelajaran */
 .konten-video {
@@ -402,13 +469,13 @@ footer {
 
 
 .poter {
-    width: 100%;
+    width: 100vh;
     background: rgba(3, 1, 23, 0.4); /* ganti sesuai warna footer */
     color: #fff; /* teks footer */
     text-align: center;
-    padding: 20px 0;
-    
-    position: fixed; /* selalu menempel di bawah layar */
+    padding: 12px 0;
+      margin-left: calc(-50vw + 50%);
+   
     left: 0;
     bottom: 0;
     z-index: 100; /* supaya tetap di atas konten */
@@ -430,19 +497,19 @@ footer {
   justify-content: center;
   padding: 40px 20px;
   min-height: 80vh;
-  margin-top: 160px;
+  width: 100%;
 }
 
 /* ===== BOX KUIS ===== */
 .kuis-content {
   margin-top: -30px;
   transform: translateY(-30px);
-  width: 80%;            
-  max-width: 50%;
+  margin-top: 34px;
+  max-width: 100%;
    background: rgba(5, 2, 35, 0.4); /* hitam transparan */
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px); /* biar support Safari */
-
+ width: 80%;
   border: 2px solid rgb(64, 64, 109);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   padding: 25px 30px;
@@ -481,6 +548,7 @@ color: wheat;
   padding: 10px;
   margin: 8px 0;
   border: none;
+  color: black;
   border-radius: 6px;
   background: #ecf0f1;
   font-size: 15px;
@@ -527,144 +595,112 @@ color: wheat;
   background: #2980b9;
 }
 
-/* ===================== */
-/* ===== RESPONSIVE ==== */
-/* ===================== */
 
-/* ===== TABLET (≤ 992px) ===== */
-@media (max-width: 992px) {
+/* Responsive */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
 
-  nav h1 {
-    font-size: 26px;
+    .link {
+        flex-direction: column;
+        width: 100%;
+        display: none; /* default hidden */
+        margin-top: 10px;
+    }
+
+    .link a {
+        width: 100%;
+        color: #dad725;
+        text-align: center;
+    }
+}
+@media (max-width: 768px) {
+ 
+#nav-container{
+  height: 70px;
+}
+.nav-title {
+  margin-top: 17px;
+}
+i{
+  margin-top: 18px;
+}
+  .nav-menu {
+    display: none;
+    width: 100%;
   }
 
-  .link {
-    flex-wrap: wrap;
-    gap: 12px;
+  .hamburger {
+    display: block;
   }
 
-  main {
-    padding: 0 25px;
+  
+  .nav-wrapper:has(#humberger:checked) .nav-menu {
+    display: block;
   }
 
-  .kalkulator,
-  .kuis-content {
-    max-width: 80%;
-    width: 90%;
+  .nav-menu ul {
+    flex-direction: column;
+    left: 0;
+    align-items: flex-start;
+    gap: 16px;
+    padding-left: 20-x;
+    position: absolute;
+    width: 100%;
+    left: 0;
+;
+   background: rgba(3, 1, 23, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+    top: 60px; 
+    padding: 16px 0;
   }
-
-  #grafik {
-    height: 380px !important;
-  }
-
-  .video-wrapper iframe {
-    height: 350px;
-  }
+.nav-menu a:hover {
+  background-color: yellow; 
+  color: rgb(13, 12, 12);
+  border-radius: 8px;
+    background: rgb(242, 255, 0);
+    box-shadow: 
+        0 0 15px rgb(204, 206, 54),
+        0 0 30px rgb(234, 255, 150),
+        0 0 45px rgb(255, 253, 200);
+        backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-/* ===== MOBILE (≤ 600px) ===== */
-@media (max-width: 600px) {
+.nav-menu a.active {
+  background-color: #FFD700;
+  color: #000;
+  font-weight: bold;
+}
+/* KHUSUS HP */
+@media (max-width: 768px) {
 
-  /* ===== NAVBAR ===== */
-  nav {
-    padding: 15px;
-  }
-
-  nav h1 {
-    font-size: 22px;
-  }
-
-  .link {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .link a {
-    width: 100%;
-    text-align: center;
-    font-size: 16px;
-  }
-
-  /* ===== MATERI ===== */
-  #materi {
-    padding: 15px;
-    width: 95%;
-  }
-
-  main h2 {
-    font-size: 1.5rem;
-  }
-
-  .detail {
-    padding: 15px;
-  }
-
-  .detail p {
-    font-size: 1rem;
-  }
-
-  /* ===== KALKULATOR ===== */
   .kalkulator {
-    width: 95%;
-    max-width: 100%;
-    margin: 50px auto;
-    padding: 20px;
-  }
-
-  input, button {
-    font-size: 14px;
-    padding: 10px;
-  }
-
-  label {
-    font-size: 15px;
-  }
-
-  #grafik {
-    height: 300px !important;
-  }
-
-  /* ===== VIDEO ===== */
-  .video-wrapper iframe {
-    height: 230px;
-    border-radius: 12px;
-  }
-
-  /* ===== KUIS ===== */
-  .kuis-content {
-    width: 95%;
+    width: 70%;
     max-width: 100%;
     padding: 20px;
+    margin: 20px auto;
   }
 
-  .kuis-content h2 {
-    font-size: 20px;
-  }
-
-  .kuis-content p {
-    font-size: 14px;
-  }
-
-  /* ===== FOOTER ===== */
-footer {
+  .kalkulator input,
+  .kalkulator select {
     width: 100%;
-    padding: 25px 15px;
-    font-size: 14px;
-    line-height: 1.6;
-    box-sizing: border-box;
+    height: 52px;       /* lebih gede */
+    font-size: 18px;
+    padding: 10px 14px;
   }
 
-  footer p {
-    padding: 0;
-    text-align: center;
-    margin: 0;
+  .kalkulator button {
+    width: 100%;
+    height: 54px;
+    font-size: 18px;
+    margin-top: 16px;
   }
-
-
-
- 
-
-
-
-
+}
+.flex-item{
+height: 200vh;
+}
 }
