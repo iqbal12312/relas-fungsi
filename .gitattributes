@@ -1,9 +1,9 @@
-# Menyembunyikan semua file HTML kuis agar tidak mendominasi statistik
+# Menyembunyikan semua file HTML kuis dan materi dari statistik bahasa
 kuis*.html linguist-vendored
 detailmateri*.html linguist-vendored
 
-# Menyembunyikan file presentasi PDF (jika terhitung)
-*.pdf linguist-vendored
+# Menyembunyikan folder aset FontAwesome agar tidak terbaca sebagai CSS dominan
+fontawesome/**/* linguist-vendored
 
-# Memaksa folder JavaScript agar selalu terdeteksi sebagai bahasa utama
+# Memaksa folder kodingan JavaScript kamu agar terdeteksi dan dihitung paling utama
 kodeprogram_js/**/* linguist-detectable
