@@ -1,9 +1,9 @@
-# Menyembunyikan semua file HTML kuis dan materi dari statistik bahasa
-kuis*.html linguist-vendored
-detailmateri*.html linguist-vendored
+# 1. Bungkam TOTAL semua file yang punya ekstensi .html di folder mana pun
+*.html linguist-vendored
 
-# Menyembunyikan folder aset FontAwesome agar tidak terbaca sebagai CSS dominan
+# 2. Bungkam folder FontAwesome dan CSS bawaan agar tidak ikut campur
 fontawesome/**/* linguist-vendored
+CSS/**/* linguist-vendored
 
-# Memaksa folder kodingan JavaScript kamu agar terdeteksi dan dihitung paling utama
+# 3. Pastikan folder JavaScript kamu dideteksi sebagai kode utama
 kodeprogram_js/**/* linguist-detectable
